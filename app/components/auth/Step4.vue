@@ -4,6 +4,7 @@ const emit = defineEmits(["update:modelValue", "close"]);
 
 const authStore = useAuthStore();
 
+const uid = `auth-reset-${useId()}`; // label/input id ডুপ্লিকেট এড়াতে
 const isLoading = ref(false);
 const otp = ref("");
 const newPassword = ref("");
@@ -109,20 +110,29 @@ const formatTime = (seconds) => {
 </script>
 
 <template>
-  <div class="space-y-4">
-    <h3 class="title-lg text-center">Reset Password</h3>
+  <div class="space-y-5">
+    <div class="text-center">
+      <span
+        class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+      >
+        <i class="far fa-key" aria-hidden="true"></i>
+      </span>
+      <h3 class="text-2xl font-extrabold text-ink-900">Reset Password</h3>
+    </div>
     <div>
-      <div class="flex items-center gap-4">
+      <label :for="`${uid}-phone`" class="ui-label">Phone Number</label>
+      <div class="flex items-center gap-3">
         <input
+          :id="`${uid}-phone`"
           :value="props.modelValue.phone"
           type="text"
           placeholder="Phone Number"
-          class="input-1 flex-1 text-center"
+          class="ui-input min-w-0 flex-1"
           disabled
         />
         <button
           type="button"
-          class="btn-2 whitespace-nowrap"
+          class="ui-btn-outline shrink-0 whitespace-nowrap"
           @click="requestOtp"
           :disabled="isLoading || countdown > 0"
         >
@@ -132,49 +142,69 @@ const formatTime = (seconds) => {
           <span v-else>Send OTP</span>
         </button>
       </div>
-      <p class="mt-1 text-center text-xs text-gray-600">
+      <p class="mt-2 text-xs leading-relaxed text-ink-600">
         আপনার ফোন নাম্বারটি সঠিক হলে
-        <span><button class="btn-link">Send OTP</button></span> বাটনে ক্লিক
+        <strong class="font-bold text-brand-700">Send OTP</strong> বাটনে ক্লিক
         করুন।
       </p>
-      <p v-if="successMessage" class="mt-2 text-center text-sm text-green-600">
+      <p
+        v-if="successMessage"
+        class="mt-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-700"
+        role="status"
+      >
         {{ successMessage }}
       </p>
     </div>
 
-    <input
-      v-model="otp"
-      type="text"
-      placeholder="Enter OTP"
-      class="input-1 w-full text-center"
-      :disabled="isLoading"
-    />
-    <p v-if="otpError" class="mt-1 text-center text-sm text-red-600">
-      {{ otpError }}
-    </p>
+    <div>
+      <label :for="`${uid}-otp`" class="ui-label">OTP</label>
+      <input
+        :id="`${uid}-otp`"
+        v-model="otp"
+        type="text"
+        placeholder="Enter OTP"
+        class="ui-input"
+        :class="otpError ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''"
+        :aria-invalid="otpError ? 'true' : 'false'"
+        :disabled="isLoading"
+      />
+      <p v-if="otpError" class="mt-1.5 text-sm font-medium text-red-600" role="alert">
+        {{ otpError }}
+      </p>
+    </div>
 
-    <input
-      v-model="newPassword"
-      type="password"
-      placeholder="New Password "
-      class="input-1 w-full text-center"
-      :disabled="isLoading"
-    />
+    <div>
+      <label :for="`${uid}-new`" class="ui-label">New Password</label>
+      <input
+        :id="`${uid}-new`"
+        v-model="newPassword"
+        type="password"
+        placeholder="New Password "
+        class="ui-input"
+        :disabled="isLoading"
+      />
+    </div>
 
-    <input
-      v-model="newPasswordConfirm"
-      type="password"
-      placeholder="Confirm Password"
-      class="input-1 w-full text-center"
-      :disabled="isLoading"
-    />
-    <p v-if="newPasswordError" class="mt-1 text-sm text-red-600">
-      {{ newPasswordError }}
-    </p>
-    <div class="flex flex-col items-center justify-center space-y-4">
+    <div>
+      <label :for="`${uid}-confirm`" class="ui-label">Confirm Password</label>
+      <input
+        :id="`${uid}-confirm`"
+        v-model="newPasswordConfirm"
+        type="password"
+        placeholder="Confirm Password"
+        class="ui-input"
+        :class="newPasswordError ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''"
+        :aria-invalid="newPasswordError ? 'true' : 'false'"
+        :disabled="isLoading"
+      />
+      <p v-if="newPasswordError" class="mt-1.5 text-sm font-medium text-red-600" role="alert">
+        {{ newPasswordError }}
+      </p>
+    </div>
+    <div class="flex flex-col items-center justify-center gap-3">
       <button
         type="button"
-        class="btn-2 w-full"
+        class="ui-btn-primary w-full py-3"
         @click="handleResetPassword"
         :disabled="isLoading"
       >
@@ -184,11 +214,11 @@ const formatTime = (seconds) => {
 
       <button
         type="button"
-        class="mt-2 text-sm text-gray-500 hover:text-gray-700"
+        class="rounded px-2 py-1 text-sm font-semibold text-ink-600 transition-colors hover:text-ink-900 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-brand-100"
         @click="emit('update:modelValue', { ...props.modelValue, step: 2 })"
         :disabled="isLoading"
       >
-        <i class="fas fa-arrow-left mr-1"></i> Back to Login
+        <i class="far fa-arrow-left mr-1" aria-hidden="true"></i> Back to Login
       </button>
     </div>
   </div>

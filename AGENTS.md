@@ -23,13 +23,18 @@ Public website of the **Bangladesh Society of Physical Medicine & Rehabilitation
 - Custom replacements that keep the **old API**: `$swal.fire(...)` -> `app/utils/swal.ts` + `components/ui/UiSwal.vue`; `toast.success/error(...)` -> `app/utils/toast.ts` + `components/ui/UiToaster.vue`. Old call sites work unchanged.
 
 ## 3. Scope and progress
-Work is done **one page at a time, only when the user asks for that page**. Never port or restyle pages the user didn't ask for. Do not bulk-copy old pages in.
+Work is done **only on pages the user asks for**. Never port or restyle pages the user didn't ask for. Do not bulk-copy old pages in.
+The user has asked for the **public website pages** (header/footer layout). **Admin pages are out of scope** (everything role-guarded `Admin`/`Super Admin` in the old app: `members/*`, `applications`, `event-list/*`, `conference-admin/*`, `researches` + `articles` admin lists, `print/*`, `settings/*`). The logged-in member panel (`dashboard`, `my-*`) is **not started** yet.
 
 | Done | Not started |
 |---|---|
-| Homepage `/` (layout `home`) | every other page (about, membership, events, journal, news, notices, videos, dashboard, ...) |
+| Home `/`; `/events`, `/events/[id]/show`, registration form + payment, abstract form + success, `/certificates/[code]` | member panel: `dashboard`, `my-profile`, `my-membership`, `my-registrations`, `my-payments`, `my-activities/*`, `my-publication`, `my-articles` |
+| `/about`, `/membership`, `/life-members`, `/general-members`, `/contact`, `/privacy`, `/terms`, `/return-refund-policy`, `/ec-committee`, `/find-physiatrist`, `/academic-activities` (+ detail) | admin pages (see above, not planned) |
+| `/news` (+ detail), `/notices` (+ detail), `/journal` (+ detail), `/videos`, `/publications` (+ detail) | |
+| `/researches/published`, `/researches/[id]/public-show`, `/researches/submit`, `/articles/published`, `/articles/[id]/public-show`, `/articles/submit` | |
+| `/join` and the auth modal/steps (`components/auth/*`) | |
 
-Header links to unbuilt pages currently 404; that is expected.
+Known data/back-end issues (not UI bugs): `/journal` shows its error state because the local API's `/journals` returns 500 (missing `journal_issues` table); certificates need S3 configured.
 Update this table when a page is finished.
 
 ## 4. Design system
@@ -70,10 +75,17 @@ Use `brand-*` / `ink-*` only. Do **not** use raw `indigo-*`, `blue-*`, `gray-*` 
 | Modal / confirm | `$swal.fire(...)` (UiSwal). Hand-built overlays: `bg-ink-950/60 backdrop-blur-xs`, `rounded-2xl` |
 | Toast | `toast.success()` / `toast.error()` |
 | Loading | `<LoaderCommon />` (old style, still indigo: restyle when touched) |
-| Empty state | dashed `border-ink-200` rounded box, muted icon + one-line message |
+| Empty state | `<UiEmpty icon="fa-..." message="..." />` (dashed box, muted icon + one line) |
+| Inner-page header (every non-home page) | `<UiPageHero eyebrow title subtitle :crumbs="[{label:'Events', to:'/events'},{label:'Current'}]" />` + optional actions slot (`ui-btn-*`). Then content in `<section class="py-16"><div class="wrap">…` |
+| Search box | `<UiSearch v-model="search" :min-length="3" placeholder="…" @search="…" />` (same API as the old `SearchInput`) |
+| Form label / input | `class="ui-label"`, `class="ui-input"` (defined in `main.css`) |
+| Buttons (class form) | `ui-btn-primary`, `ui-btn-outline`, `ui-btn-ghost-dark` (on dark) |
+| Card (class form) | `ui-card`, `ui-card-hover` |
+| CMS / `v-html` rich text | wrap in `<div class="prose-bspmr" v-html="…">` |
 
 ### Interaction rules
 - **Every clickable thing must show `cursor-pointer`.** A global rule in `main.css` covers `button`, `a[href]`, `select`, `summary`, `label[for]`, checkbox/radio, and sets `not-allowed` on disabled. Do not undo it. Custom clickable `div`s need `role="button"` or an explicit `cursor-pointer`.
+- Tailwind dev gotcha: classes used only in a **newly created** file may not appear until `app/assets/css/main.css` is re-saved (touch it). Do this before judging a screenshot.
 - Interactive elements need visible hover **and** focus states, `transition-colors`/`transition-all`.
 - Icon-only buttons need `aria-label`.
 - Responsive: mobile-first; check 390px, 768px, 1440px. Add `min-w-0` to flex/grid children that hold long text.

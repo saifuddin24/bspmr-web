@@ -4,6 +4,7 @@ const emit = defineEmits(["update:modelValue", "close"]);
 
 const authStore = useAuthStore();
 
+const phoneId = `auth-phone-${useId()}`; // একই পেজে মডাল + /join থাকলেও id ডুপ্লিকেট হবে না
 const isLoading = ref(false);
 const phoneError = ref("");
 const phone = ref(props.modelValue.phone || "");
@@ -56,23 +57,34 @@ const checkPhone = async () => {
 </script>
 
 <template>
-  <div class="space-y-4">
-    <h3 class="title-lg text-center">Enter Your Phone</h3>
+  <div class="space-y-5">
+    <div class="text-center">
+      <span
+        class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+      >
+        <i class="far fa-phone" aria-hidden="true"></i>
+      </span>
+      <h3 class="text-2xl font-extrabold text-ink-900">Enter Your Phone</h3>
+    </div>
     <div>
+      <label :for="phoneId" class="ui-label">Phone Number</label>
       <input
+        :id="phoneId"
         v-model="phone"
         type="text"
         placeholder="Phone Number"
-        class="input-1 w-full text-center"
+        class="ui-input"
+        :class="phoneError ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''"
+        :aria-invalid="phoneError ? 'true' : 'false'"
         :disabled="isLoading"
       />
-      <p v-if="phoneError" class="mt-1 text-sm text-red-600">
+      <p v-if="phoneError" class="mt-1.5 text-sm font-medium text-red-600" role="alert">
         {{ phoneError }}
       </p>
     </div>
     <button
       type="button"
-      class="btn-2 w-full"
+      class="ui-btn-primary w-full py-3"
       @click="checkPhone"
       :disabled="isLoading"
     >

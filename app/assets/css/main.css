@@ -252,6 +252,60 @@
   }
 }
 
+/* নতুন ডিজাইনের কমন UI ক্লাস (ফর্ম/বাটন/CMS কনটেন্ট)। AGENTS.md-র "Components" টেবিলের সাথে মিলিয়ে রাখা */
+@layer components {
+  .ui-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-900;
+  }
+  .ui-input {
+    @apply w-full rounded-xl border border-ink-200 bg-ink-50 px-4 py-3 text-sm text-ink-900 transition placeholder:text-ink-400 focus:border-brand-500 focus:bg-white focus:outline-hidden focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* v4: @layer components ক্লাস অন্য ক্লাসে @apply করা যায় না, তাই প্রতিটা নিজে সম্পূর্ণ */
+  .ui-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-600/25 transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60 print:hidden;
+  }
+  .ui-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-200 bg-white px-5 py-2.5 text-sm font-bold text-ink-900 transition-colors hover:border-ink-900 disabled:cursor-not-allowed disabled:opacity-60 print:hidden;
+  }
+  .ui-btn-ghost-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 print:hidden;
+  }
+  .ui-card {
+    @apply rounded-2xl border border-ink-100 bg-white;
+  }
+  .ui-card-hover {
+    @apply rounded-2xl border border-ink-100 bg-white transition-all hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-900/5;
+  }
+
+  /* CMS / v-html রিচ টেক্সট (Quill ইত্যাদি) */
+  .prose-bspmr {
+    @apply text-base leading-relaxed text-ink-700;
+  }
+  .prose-bspmr :where(h1, h2, h3, h4) {
+    @apply mb-3 mt-8 font-bold text-ink-950;
+    font-family: var(--font-heading);
+  }
+  .prose-bspmr h1 { @apply text-3xl; }
+  .prose-bspmr h2 { @apply text-2xl; }
+  .prose-bspmr h3 { @apply text-xl; }
+  .prose-bspmr :where(p, ul, ol, blockquote, table, figure) {
+    @apply mb-4;
+  }
+  .prose-bspmr a {
+    @apply font-semibold text-brand-700 underline decoration-brand-200 underline-offset-2 hover:text-brand-800;
+  }
+  .prose-bspmr ul { @apply list-disc pl-6; }
+  .prose-bspmr ol { @apply list-decimal pl-6; }
+  .prose-bspmr li { @apply mb-1; }
+  .prose-bspmr blockquote {
+    @apply rounded-r-xl border-l-4 border-brand-500 bg-ink-50 px-5 py-3 text-ink-700 italic;
+  }
+  .prose-bspmr img { @apply h-auto max-w-full rounded-xl; }
+  .prose-bspmr :where(table) { @apply w-full border-collapse text-sm; }
+  .prose-bspmr :where(th, td) { @apply border border-ink-100 px-3 py-2 text-left; }
+  .prose-bspmr th { @apply bg-ink-50 font-bold text-ink-900; }
+}
+
 /* Remove arrows in Firefox */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {

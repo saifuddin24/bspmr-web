@@ -4,7 +4,8 @@
   <div
     class="home-root flex min-h-screen flex-col bg-ink-50 font-(family-name:--font-body) text-ink-900"
   >
-    <LayoutHomeHeader class="print:hidden" />
+    <!-- Header-এর দুটো root (strip + header), তাই print:hidden ভেতরেই দেওয়া -->
+    <LayoutHomeHeader />
     <main class="grow">
       <slot />
     </main>

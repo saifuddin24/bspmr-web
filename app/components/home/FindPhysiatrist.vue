@@ -3,7 +3,8 @@
 const chamberStore = useChamberStore();
 const addressStore = useAddressStore();
 
-addressStore.fetchDivisions();
+// onMounted-এ ফেচ: SSR-এ ফেচ করলে <select> hydration mismatch হয়
+onMounted(() => addressStore.fetchDivisions());
 
 const filters = ref({
   division_id: undefined as number | undefined,

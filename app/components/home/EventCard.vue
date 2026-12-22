@@ -24,7 +24,8 @@ const handleRegisterClick = () => {
 const date = computed(() => new Date(props.event.started_date));
 const day = computed(() => date.value.getDate());
 const month = computed(() =>
-  date.value.toLocaleString("default", { month: "short" }).toUpperCase(),
+  // "default" locale সার্ভারে SEP, ব্রাউজারে SEPT দেয় → hydration mismatch; তাই en-US ফিক্সড
+  date.value.toLocaleString("en-US", { month: "short" }).toUpperCase(),
 );
 const weekday = computed(() =>
   date.value.toLocaleDateString("en-US", { weekday: "long" }),

@@ -32,14 +32,25 @@ const closeModal = () => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="">
-    <div class="modal-bg">
-      <div class="modal-card w-md relative max-w-lg gap-4 p-4 md:p-8">
-        <div class="absolute right-4 top-4">
-          <button type="button" class="btn-close" @click="closeModal()">
-            <i class="fas fa-times"></i>
-          </button>
-        </div>
+  <div v-if="isOpen">
+    <!-- ওভারলে: আগের মতোই শুধু close বাটনে বন্ধ হয় (overlay-click/Escape নেই) -->
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink-950/60 p-4 backdrop-blur-xs"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Login or register"
+        class="relative my-auto w-full max-w-md rounded-2xl border border-ink-100 bg-white p-6 shadow-2xl shadow-ink-950/30 sm:p-8"
+      >
+        <button
+          type="button"
+          aria-label="Close"
+          class="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full text-ink-600 transition-colors hover:bg-ink-50 hover:text-ink-900 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-brand-100"
+          @click="closeModal()"
+        >
+          <i class="far fa-times text-base" aria-hidden="true"></i>
+        </button>
 
         <AuthStep1
           v-if="data.step === 1"

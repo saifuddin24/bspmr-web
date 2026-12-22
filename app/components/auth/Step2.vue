@@ -5,6 +5,7 @@ const emit = defineEmits(["update:modelValue", "close"]);
 const authStore = useAuthStore();
 const router = useRouter();
 
+const uid = `auth-login-${useId()}`; // label/input id ডুপ্লিকেট এড়াতে
 const isLoading = ref(false);
 const password = ref("");
 const error = ref("");
@@ -53,28 +54,44 @@ const resetForm = () => {
 };
 </script>
 <template>
-  <div class="space-y-4">
-    <h3 class="title-lg text-center">Login</h3>
+  <div class="space-y-5">
+    <div class="text-center">
+      <span
+        class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+      >
+        <i class="far fa-lock" aria-hidden="true"></i>
+      </span>
+      <h3 class="text-2xl font-extrabold text-ink-900">Login</h3>
+    </div>
     <div>
+      <label :for="`${uid}-phone`" class="ui-label">Phone Number</label>
       <input
+        :id="`${uid}-phone`"
         type="text"
         placeholder="Phone Number"
-        class="input-1 w-full text-center"
+        class="ui-input"
         :value="props.modelValue.phone"
         disabled
       />
     </div>
     <div>
+      <label :for="`${uid}-password`" class="ui-label">Password</label>
       <input
+        :id="`${uid}-password`"
         v-model="password"
         type="password"
         placeholder="Password"
-        class="input-1 w-full text-center"
+        class="ui-input"
+        :class="error ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''"
+        :aria-invalid="error ? 'true' : 'false'"
         :disabled="isLoading"
       />
+      <p v-if="error" class="mt-1.5 text-sm font-medium text-red-600" role="alert">
+        {{ error }}
+      </p>
       <button
         type="button"
-        class="mt-2 text-xs text-blue-500 hover:text-blue-700"
+        class="mt-2 rounded text-xs font-bold text-brand-700 transition-colors hover:text-brand-600 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-brand-100"
         @click="
           () => emit('update:modelValue', { ...props.modelValue, step: 4 })
         "
@@ -82,15 +99,11 @@ const resetForm = () => {
       >
         Forgot Password?
       </button>
-
-      <p v-if="error" class="mt-1 text-sm text-red-600">
-        {{ error }}
-      </p>
     </div>
-    <div class="flex flex-col items-center justify-center space-y-4">
+    <div class="flex flex-col items-center justify-center gap-3">
       <button
         type="button"
-        class="btn-2 w-full"
+        class="ui-btn-primary w-full py-3"
         @click="handleLogin"
         :disabled="isLoading"
       >
@@ -99,13 +112,13 @@ const resetForm = () => {
       </button>
       <button
         type="button"
-        class="mt-2 text-gray-500 hover:text-gray-700"
+        class="rounded px-2 py-1 text-sm font-semibold text-ink-600 transition-colors hover:text-ink-900 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-brand-100"
         @click="
           () => emit('update:modelValue', { ...props.modelValue, step: 1 })
         "
         :disabled="isLoading"
       >
-        <i class="fas fa-arrow-left mr-1"></i>
+        <i class="far fa-arrow-left mr-1" aria-hidden="true"></i>
         Back
       </button>
     </div>

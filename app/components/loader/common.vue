@@ -1,16 +1,15 @@
 <template>
-  <div class="card-bg flex w-full flex-col items-center space-y-2 p-8">
-    <div class="relative h-12 w-12">
-      <!-- Static Border -->
+  <div
+    class="flex w-full flex-col items-center gap-3 rounded-2xl border border-ink-100 bg-white p-10"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="relative size-11">
+      <div class="absolute inset-0 rounded-full border-4 border-ink-100"></div>
       <div
-        class="absolute inset-0 h-full w-full rounded-full border-4 border-gray-200"
-      ></div>
-
-      <!-- Animated Spinning Border -->
-      <div
-        class="absolute inset-0 h-full w-full animate-spin rounded-full border-4 border-solid border-transparent border-t-indigo-600"
+        class="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-brand-600"
       ></div>
     </div>
-    <span class="text-sm text-indigo-600">Loading...</span>
+    <span class="text-sm font-medium text-ink-500">Loading…</span>
   </div>
 </template>

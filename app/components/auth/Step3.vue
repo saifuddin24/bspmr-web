@@ -5,6 +5,7 @@ const emit = defineEmits(["update:modelValue", "close"]);
 const authStore = useAuthStore();
 
 const router = useRouter();
+const uid = `auth-reg-${useId()}`; // label/input id ডুপ্লিকেট এড়াতে
 const isLoading = ref(false);
 const name = ref("");
 const password = ref("");
@@ -77,49 +78,66 @@ const handleRegister = async () => {
 };
 </script>
 <template>
-  <div class="space-y-4">
-    <h3 class="title-lg text-center">Register</h3>
-    <p class="text-center text-gray-600 text-sm">
-      Create a new user account for BSPMR account
-    </p>
+  <div class="space-y-5">
+    <div class="text-center">
+      <span
+        class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+      >
+        <i class="far fa-user-plus" aria-hidden="true"></i>
+      </span>
+      <h3 class="text-2xl font-extrabold text-ink-900">Register</h3>
+      <p class="mt-2 text-sm text-ink-600">
+        Create a new user account for BSPMR account
+      </p>
+    </div>
     <div>
+      <label :for="`${uid}-name`" class="ui-label">Name</label>
       <input
+        :id="`${uid}-name`"
         v-model="name"
         type="text"
         placeholder="Type Your Name here"
-        class="input-1 w-full"
+        class="ui-input"
+        :class="nameError ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''"
+        :aria-invalid="nameError ? 'true' : 'false'"
         :disabled="isLoading"
       />
-      <p v-if="nameError" class="mt-1 text-sm text-red-600">
+      <p v-if="nameError" class="mt-1.5 text-sm font-medium text-red-600" role="alert">
         {{ nameError }}
       </p>
     </div>
     <div>
+      <label :for="`${uid}-phone`" class="ui-label">Phone Number</label>
       <input
+        :id="`${uid}-phone`"
         :value="props.modelValue.phone"
         type="text"
         placeholder="Phone Number"
-        class="input-1 w-full"
+        class="ui-input"
         disabled
       />
     </div>
     <div>
+      <label :for="`${uid}-password`" class="ui-label">Password</label>
       <input
+        :id="`${uid}-password`"
         v-model="password"
         type="password"
         placeholder="Set a password for your BSPMR account"
-        class="input-1 w-full"
+        class="ui-input"
+        :class="passwordError ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''"
+        :aria-invalid="passwordError ? 'true' : 'false'"
         :disabled="isLoading"
       />
 
-      <p v-if="passwordError" class="mt-1 text-sm text-red-600">
+      <p v-if="passwordError" class="mt-1.5 text-sm font-medium text-red-600" role="alert">
         {{ passwordError }}
       </p>
     </div>
-    <div class="flex flex-col items-center justify-center space-y-4">
+    <div class="flex flex-col items-center justify-center gap-3">
       <button
         type="button"
-        class="btn-2 w-full"
+        class="ui-btn-primary w-full py-3"
         @click="handleRegister"
         :disabled="isLoading"
       >
@@ -128,13 +146,13 @@ const handleRegister = async () => {
       </button>
       <button
         type="button"
-        class="mt-2 text-gray-500 hover:text-gray-700"
+        class="rounded px-2 py-1 text-sm font-semibold text-ink-600 transition-colors hover:text-ink-900 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-brand-100"
         @click="
           () => emit('update:modelValue', { ...props.modelValue, step: 1 })
         "
         :disabled="isLoading"
       >
-        <i class="fas fa-arrow-left mr-1"></i>
+        <i class="far fa-arrow-left mr-1" aria-hidden="true"></i>
         Back
       </button>
     </div>
