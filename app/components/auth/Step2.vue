@@ -54,7 +54,7 @@ const resetForm = () => {
 };
 </script>
 <template>
-  <div class="space-y-5">
+  <form @submit.prevent="handleLogin" class="space-y-5">
     <div class="text-center">
       <span
         class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
@@ -102,9 +102,8 @@ const resetForm = () => {
     </div>
     <div class="flex flex-col items-center justify-center gap-3">
       <button
-        type="button"
+        type="submit"
         class="ui-btn-primary w-full py-3"
-        @click="handleLogin"
         :disabled="isLoading"
       >
         <span v-if="isLoading">Logging in...</span>
@@ -122,5 +121,5 @@ const resetForm = () => {
         Back
       </button>
     </div>
-  </div>
+  </form>
 </template>
