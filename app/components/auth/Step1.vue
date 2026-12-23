@@ -57,7 +57,7 @@ const checkPhone = async () => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <form @submit.prevent="checkPhone" class="space-y-5">
     <div class="text-center">
       <span
         class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
@@ -83,13 +83,12 @@ const checkPhone = async () => {
       </p>
     </div>
     <button
-      type="button"
+      type="submit"
       class="ui-btn-primary w-full py-3"
-      @click="checkPhone"
       :disabled="isLoading"
     >
       <span v-if="isLoading">Checking...</span>
       <span v-else>Continue</span>
     </button>
-  </div>
+  </form>
 </template>
