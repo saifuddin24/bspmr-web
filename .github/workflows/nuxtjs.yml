@@ -76,7 +76,7 @@ jobs:
 
           test -d ".output"
           test -f ".output/server/index.mjs"
-          # test -f "ecosystem.config.cjs"
+          
 
           echo "Build verification completed successfully."
 
