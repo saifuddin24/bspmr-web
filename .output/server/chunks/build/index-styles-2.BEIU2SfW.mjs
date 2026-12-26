@@ -4,10 +4,10 @@ var SelectDropdown_vue_vue_type_style_index_0_scoped_0d9df4d0_inline_used_lang_d
 // app/pages/print/event-response/[id]/index.vue?vue&type=style&index=0&inline&used&lang.css
 var index_vue_vue_type_style_index_0_inline_used_lang_default = "@media print{.avoid-break{page-break-inside:avoid;-moz-column-break-inside:avoid;break-inside:avoid}}";
 
-const indexStyles2_CFcqvrKW = [
+const indexStyles2_BEIU2SfW = [
   SelectDropdown_vue_vue_type_style_index_0_scoped_0d9df4d0_inline_used_lang_default,
   index_vue_vue_type_style_index_0_inline_used_lang_default
 ];
 
-export { indexStyles2_CFcqvrKW as default };
-//# sourceMappingURL=index-styles-2.CFcqvrKW.mjs.map
+export { indexStyles2_BEIU2SfW as default };
+//# sourceMappingURL=index-styles-2.BEIU2SfW.mjs.map
