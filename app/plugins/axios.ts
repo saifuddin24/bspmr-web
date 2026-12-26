@@ -3,12 +3,15 @@ import type { AxiosInstance } from "axios";
 import axios from "axios";
 import { useAuthStore } from "~/stores/auth";
 
+
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig();
 
+  const API_BASE_URL = config.public.NUXT_API_BASE_URL || "https://api.bspmr.org"; // Default to production API if not set
+
   // ✅ Public API Client — No token
   const apiClientPub: AxiosInstance = axios.create({
-    baseURL: config.public.NUXT_API_BASE_URL + "/api",
+    baseURL: API_BASE_URL + "/api",
     headers: {
       "Content-Type": "application/json",
     },
@@ -16,7 +19,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   // ✅ Authenticated API Client — With token
   const apiClient: AxiosInstance = axios.create({
-    baseURL: config.public.NUXT_API_BASE_URL + "/api",
+    baseURL: API_BASE_URL + "/api",
     headers: {
       "Content-Type": "application/json",
     },
