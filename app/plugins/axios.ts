@@ -5,8 +5,9 @@ import { useAuthStore } from "~/stores/auth";
 
 
 export default defineNuxtPlugin((nuxtApp) => {
+  const config = useRuntimeConfig();
 
-  const API_BASE_URL = "https://api.bspmr.org"; // Default to production API if not set
+  const API_BASE_URL = config.public.NUXT_API_BASE_URL || "https://api.bspmr.org"; // Default to production API if not set
 
   // ✅ Public API Client — No token
   const apiClientPub: AxiosInstance = axios.create({
