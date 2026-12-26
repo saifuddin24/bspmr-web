@@ -1,21 +1,18 @@
 module.exports = {
   apps: [
     {
-      name: 'bspmr-web',
-      cwd: __dirname,
+      name: 'nuxt-app',
       script: './.output/server/index.mjs',
+      cwd: '/var/www/your-project',
+
       instances: 1,
       exec_mode: 'fork',
-      watch: false,
-      autorestart: true,
-      max_memory_restart: '1G',
-      env: {
+
+      env_production: {
         NODE_ENV: 'production',
-        HOST: '0.0.0.0',
-        PORT: '3000',
-        NITRO_HOST: '0.0.0.0',
-        NITRO_PORT: '3000',
+        NUXT_PUBLIC_API_BASE: 'https://api.bspmr.org',
+        NUXT_API_SECRET: 'your-secret-key',
       },
     },
   ],
-};
+}
