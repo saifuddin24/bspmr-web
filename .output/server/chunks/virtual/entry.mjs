@@ -4655,7 +4655,7 @@ var virtual_nuxt__23build_2Fplugins_server_default = [
 	virtual_nuxt__23build_2Fcomponents_plugin_default,
 	_00_pinia_payload_sanitize_default,
 	/* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {
-		const API_BASE_URL = (/* @__PURE__ */ useRuntimeConfig()).public.NUXT_API_BASE_URL || "https://api.bspmr.org";
+		const API_BASE_URL = "https://api.bspmr.org";
 		const apiClientPub = axios.create({
 			baseURL: API_BASE_URL + "/api",
 			headers: { "Content-Type": "application/json" }
