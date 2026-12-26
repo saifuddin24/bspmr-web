@@ -33,6 +33,34 @@
   --color-ink-950: #0a1a30;
 }
 
+/* Admin panel থিম: layout `admin` / `conference-admin` <html>-এ `theme-admin` ক্লাস বসায়।
+   brand ও ink ভ্যারিয়েবল বদলালে সব কম্পোনেন্ট (এবং body-তে teleport হওয়া modal) নিজে থেকে নতুন রং পায়।
+   Member panel = navy + red (ডিফল্ট), Admin panel = deep teal + teal। */
+html.theme-admin {
+  --color-brand-50: #e8f7f5;
+  --color-brand-100: #c9ede9;
+  --color-brand-200: #9adcd4;
+  --color-brand-300: #5fc4b9;
+  --color-brand-400: #2fa89c;
+  --color-brand-500: #168d82;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0d5f59;
+  --color-brand-800: #0c4c48;
+  --color-brand-900: #0a3d3a;
+
+  --color-ink-50: #f4f9f9;
+  --color-ink-100: #e0eaea;
+  --color-ink-200: #cddbdb;
+  --color-ink-300: #aec2c3;
+  --color-ink-400: #86a0a2;
+  --color-ink-500: #647f82;
+  --color-ink-600: #4b6466;
+  --color-ink-700: #2f4a4e;
+  --color-ink-800: #1b3a3f;
+  --color-ink-900: #0e2a2f;
+  --color-ink-950: #081d21;
+}
+
 /* Tailwind v3 এর ডিফল্ট border রং ফেরত আনা: সব পেজ নতুন ডিজাইনে গেলে এটা বাদ দেওয়া যাবে */
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {

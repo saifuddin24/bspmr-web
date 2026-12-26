@@ -24,17 +24,16 @@ Public website of the **Bangladesh Society of Physical Medicine & Rehabilitation
 
 ## 3. Scope and progress
 Work is done **only on pages the user asks for**. Never port or restyle pages the user didn't ask for. Do not bulk-copy old pages in.
-The user has asked for the **public website pages** (header/footer layout). **Admin pages are out of scope** (everything role-guarded `Admin`/`Super Admin` in the old app: `members/*`, `applications`, `event-list/*`, `conference-admin/*`, `researches` + `articles` admin lists, `print/*`, `settings/*`). The logged-in member panel (`dashboard`, `my-*`) is **not started** yet.
+The user has asked for three areas, all done: the **public website** (`home` layout), the **member panel** (`app` layout: client menus only: `dashboard`, `my-*`) and the **admin panel** (`admin` / `conference-admin` layouts, admin menus only, teal theme). The old app mixed admin and client menus in one sidebar; here they are separate panels. The header profile button opens a dropdown (Member Panel, Admin Panel, My Profile, Logout). **Admin Panel appears only for role `Admin` / `Super Admin`**; a client login never sees it.
 
-| Done | Not started |
+| Area | Done |
 |---|---|
-| Home `/`; `/events`, `/events/[id]/show`, registration form + payment, abstract form + success, `/certificates/[code]` | member panel: `dashboard`, `my-profile`, `my-membership`, `my-registrations`, `my-payments`, `my-activities/*`, `my-publication`, `my-articles` |
-| `/about`, `/membership`, `/life-members`, `/general-members`, `/contact`, `/privacy`, `/terms`, `/return-refund-policy`, `/ec-committee`, `/find-physiatrist`, `/academic-activities` (+ detail) | admin pages (see above, not planned) |
-| `/news` (+ detail), `/notices` (+ detail), `/journal` (+ detail), `/videos`, `/publications` (+ detail) | |
-| `/researches/published`, `/researches/[id]/public-show`, `/researches/submit`, `/articles/published`, `/articles/[id]/public-show`, `/articles/submit` | |
-| `/join` and the auth modal/steps (`components/auth/*`) | |
+| Public | Home `/`; `/events` (+ show, registration form + payment, abstract form + success), `/certificates/[code]`, `/about`, `/membership`, `/life-members`, `/general-members`, `/contact`, `/privacy`, `/terms`, `/return-refund-policy`, `/ec-committee`, `/find-physiatrist`, `/academic-activities` (+ detail), `/news`, `/notices`, `/journal`, `/videos`, `/publications` (+ details), `/researches/published|submit|[id]/public-show`, `/articles/published|submit|[id]/public-show`, `/join` + auth modal (`components/auth/*`) |
+| Member panel (`app`) | `/dashboard`, `/my-profile` (+ update, change-password), `/my-membership` (+ edit, attachments, register, payment*), `/my-registrations` (+ show, edit), `/my-payments`, `/my-publication`, `/my-activities/*` (academic-activity, applications, news, researches, videos), `/my-articles/*`, `/settings/publications/[id]/payment` (member layout: members reach it from My Publications) |
+| Admin panel (`admin`) | `/admin` (home, new route), `/members/*`, `/applications/*`, `/event-list/*` (+ registrations, submitted-abstracts, response), `/researches` + `/articles` admin lists/shows, `/print/*`, `/settings/*` (hub, academic-activity, ec-committees, gallery, institutes, journals, membership-fees, news, notices, publications, site-content, user-list, videos) |
+| Admin: conferences (`conference-admin`) | `/conference-admin/*` (24 pages, own sidebar) |
 
-Known data/back-end issues (not UI bugs): `/journal` shows its error state because the local API's `/journals` returns 500 (missing `journal_issues` table); certificates need S3 configured.
+Known data/back-end issues (not UI bugs): `/journal` shows its error state because the local API's `/journals` returns 500 (missing `journal_issues` table); certificates need S3 configured; the local API has no `api/conference/admin/conferences` route (conference-admin pages show its error). The axios plugin redirects to `/dashboard` on any 403 (old behaviour), so an admin page opened by a non-admin bounces to the member dashboard.
 Update this table when a page is finished.
 
 ## 4. Design system
@@ -49,6 +48,8 @@ Match **https://conference.bspmr.org/**: deep navy + brand red, clean white card
 | `ink-*` (navy/neutral) | text, dark sections, borders, surfaces | 900 `#0f2340` (text/dark band), 950 `#0a1a30` (footer/strip), 600 `#52606f` (muted text), 100 `#e3e8ef` (lines), 50 `#f7f9fc` (page bg) |
 
 Use `brand-*` / `ink-*` only. Do **not** use raw `indigo-*`, `blue-*`, `gray-*` in new work (those belong to the old design). Status colors (green/amber/red) are fine for success/warning/error.
+
+**Admin theme:** the admin panel has its own palette (deep teal). `layouts/admin.vue` and `layouts/conference-admin.vue` add class `theme-admin` to `<html>` (via `useHead`), and `main.css` overrides the `--color-brand-*` / `--color-ink-*` variables under `html.theme-admin`. So admin pages simply use `brand-*` / `ink-*` classes like everywhere else; **never hard-code theme colours or write per-theme code** (modals teleported to `<body>` get the theme too). Member panel and public site keep navy + red.
 
 ### Typography
 - Headings `h1`-`h4`: **Merriweather** (serif), applied automatically inside `.home-root` (the `home` layout root). Fallback Noto Serif Bengali.
@@ -82,6 +83,13 @@ Use `brand-*` / `ink-*` only. Do **not** use raw `indigo-*`, `blue-*`, `gray-*` 
 | Buttons (class form) | `ui-btn-primary`, `ui-btn-outline`, `ui-btn-ghost-dark` (on dark) |
 | Card (class form) | `ui-card`, `ui-card-hover` |
 | CMS / `v-html` rich text | wrap in `<div class="prose-bspmr" v-html="…">` |
+| Member-panel page header (inside `app` layout) | `<UiPanelHead title subtitle :crumbs="[{label:'Dashboard',to:'/dashboard'},{label:'…'}]" />` + actions slot. Page root `<div class="mx-auto w-full max-w-6xl space-y-6">`, content in `ui-card p-5 md:p-8`. Do **not** use `UiPageHero`/`.wrap` sections in the panel |
+| Panel root-level shared components | `BackButton`, `DateInput`, `TextEditor`, `SelectDropdown`, `LaravelErrors`, `OverlyModal`, `OverlyLoading`, `LightboxImage`, `PrintButton` (in `app/components/`, same API as the old app, restyled) |
+| Panel layout pieces | `layouts/app.vue` (member) / `layouts/admin.vue` / `layouts/conference-admin.vue` all wrap `<LayoutAppShell panel="member|admin">` (sidebar, header with `LayoutAppProfileMenu` dropdown, footer). Menus live in `components/layout/app/Sidebar.vue`. Never add admin items to the member menu or vice versa |
+| Current user in panel layouts/pages | `const { data: user } = await usePanelUser()` (shared `"user"` key; never write `useAsyncData("user", …)` yourself, it triggers a Nuxt key-conflict warning) |
+
+### Admin panel pages
+Same patterns as the member panel (`UiPanelHead` with crumbs `Admin > …`, `ui-card` blocks, table on desktop + stacked cards on mobile, `UiEmpty`/`LoaderCommon`), `layout: "admin"`. Admin component folders are prefixed `admin-*` (`admin-member`, `admin-event`, `admin-print`, `admin-setting`, `admin-content`, …) and `conf-admin/`.
 
 ### Interaction rules
 - **Every clickable thing must show `cursor-pointer`.** A global rule in `main.css` covers `button`, `a[href]`, `select`, `summary`, `label[for]`, checkbox/radio, and sets `not-allowed` on disabled. Do not undo it. Custom clickable `div`s need `role="button"` or an explicit `cursor-pointer`.
@@ -95,7 +103,7 @@ Use `brand-*` / `ink-*` only. Do **not** use raw `indigo-*`, `blue-*`, `gray-*` 
 ## 5. Code conventions
 - `<script setup lang="ts">`; rely on Nuxt auto-imports (components, composables, utils, stores).
 - Components: `app/components/<area>/<Name>.vue` -> auto name `AreaName` (e.g. `home/EventCard.vue` -> `<HomeEventCard>`). Shared primitives in `components/ui/` (`Ui*` names).
-- Layouts: `home` (new design) is the only layout. Pages choose it with `definePageMeta({ layout: "home" })`. New pages use it too.
+- Layouts: `home` (public site), `app` (member panel, client menus only), `admin` (admin panel, admin menus, teal theme), `conference-admin` (admin, conference sidebar). Pages choose one with `definePageMeta({ layout })`. Panel pages also set `middleware: "auth", requiresAuth: true` and, for admin pages, `roles: ["Admin", "Super Admin"]` exactly like the old app.
 - Data: use the existing Pinia stores in `app/stores/` + `useAsyncData` for SSR data, same as the old app. Do **not** call the API ad hoc from templates.
 - **Login state:** use `useAuthState()` (`isAuthenticated`, `verify()`), never just "token exists". Stale cookies on localhost are shared across ports; `verify()` checks `/user` and clears an invalid session.
 - Env: `NUXT_API_BASE_URL` (API root, `/api` is appended by the axios plugin).

@@ -30,7 +30,7 @@ Nuxt 4 (source in `app/`, `~` = `app/`) + Vue 3 `<script setup lang="ts">` + Tai
 - Add `min-w-0` to flex/grid children with long text. Mobile first; check 390 / 768 / 1440.
 - Tailwind v4 names: `shadow-xs`, `rounded-sm`, `outline-hidden`, `ring-3`, `shrink-0`, `bg-black/50` (not `bg-opacity-*`), `bg-linear-to-*`.
 - Tailwind dev: classes only used in a brand-new file may not show until `main.css` is re-saved (touch it).
-- Components live in `app/components/<area>/<Name>.vue` and auto-register as `<AreaName>`; shared primitives are `components/ui/Ui*.vue`. Pages use `definePageMeta({ layout: "home" })`.
+- Components live in `app/components/<area>/<Name>.vue` and auto-register as `<AreaName>`; shared primitives are `components/ui/Ui*.vue`. Public pages use `definePageMeta({ layout: "home" })`; the logged-in member panel (`dashboard`, `my-*`, client menus only) uses `layout: "app"` and the admin panel (`/admin`, `members`, `event-list`, `print`, `settings`, `conference-admin`, … admin menus only, teal theme applied automatically through `html.theme-admin` CSS variables, so just use `brand-*`/`ink-*`) uses `layout: "admin"` (`"conference-admin"` for conferences); both use `middleware: "auth", requiresAuth: true` (admin also `roles: ["Admin","Super Admin"]`), `<UiPanelHead>` for the page header, `ui-card` blocks, and `usePanelUser()` for the current user. The header profile dropdown shows the Admin Panel link only to Admin/Super Admin.
 
 ## Comments and language
 Code, identifiers and commits in English. Short comments explaining *why*.

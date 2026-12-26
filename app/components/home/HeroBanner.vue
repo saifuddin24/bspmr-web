@@ -157,7 +157,7 @@ const highlights = [
                   rel="noopener"
                   class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-300 hover:text-brand-200"
                 >
-                  Learn More <i class="far fa-arrow-up-right text-xs"></i>
+                  Learn More <i class="far fa-external-link text-xs"></i>
                 </a>
               </figcaption>
             </figure>

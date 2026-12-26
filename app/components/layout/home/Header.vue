@@ -68,7 +68,7 @@ watch(isDrawerOpen, (open) => {
         class="flex items-center gap-1.5 hover:text-brand-300"
       >
         BSPMRCON Conference
-        <i class="far fa-arrow-up-right text-[10px]"></i>
+        <i class="far fa-external-link text-[10px]"></i>
       </a>
     </div>
   </div>
