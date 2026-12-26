@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{B as e,G as t,U as n,tt as r}from"#entry";var i={__name:`PrintButton`,setup(i){let a=()=>{window.print()};return(i,o)=>(r(),n(`button`,{type:`button`,class:`ui-btn-primary`,onClick:a},[...o[0]||=[e(`i`,{class:`far fa-print`},null,-1),t(` Print `,-1)]]))}};export{i as t};

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{B as e,U as t,it as n,n as r,tt as i}from"#entry";var a={},o={class:`fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 backdrop-blur-xs`},s={class:`mx-4 max-h-[calc(100dvh-2rem)] min-h-40 w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl shadow-ink-950/30`},c=Object.assign(r(a,[[`render`,function(r,a){return i(),t(`div`,o,[e(`div`,s,[n(r.$slots,`default`)])])}]]),{__name:`OverlyModal`});export{c as t};

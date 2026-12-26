@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{V as e,dt as t,it as n,q as r,tt as i}from"#entry";import{t as a}from"./Ck7F-3WK.js";var o=r({__name:`app`,setup(r){return(r,o)=>(i(),e(a,{panel:`member`},{default:t(()=>[n(r.$slots,`default`)]),_:3}))}});export{o as default};

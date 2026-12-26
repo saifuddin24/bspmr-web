@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{V as e,dt as t,it as n,l as r,q as i,tt as a}from"#entry";import{t as o}from"./Ck7F-3WK.js";var s=i({__name:`admin`,setup(i){return r({htmlAttrs:{class:`theme-admin`}}),(r,i)=>(a(),e(o,{panel:`admin`},{default:t(()=>[n(r.$slots,`default`)]),_:3}))}});export{s as default};

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import"./BoIGozAS.js";import{B as e,K as t,L as n,U as r,q as i,tt as a}from"#entry";import{t as o}from"./B1Dc91Rj.js";import{t as s}from"./B_vu95Kj.js";var c={class:`py-16`},l={class:`wrap`},u=i({__name:`index`,setup(i){return(i,u)=>(a(),r(n,null,[t(o,{eyebrow:`Membership`,title:`BSPMR Life Members`,crumbs:[{label:`Membership`,to:`/membership`},{label:`Life Members`}]}),e(`section`,c,[e(`div`,l,[t(s,{type:`life`})])])],64))}});export{u as default};

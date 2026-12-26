@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{L as e,U as t,q as n,rt as r,tt as i,yt as a}from"#entry";var o=Object.assign(n({__name:`LaravelErrors`,props:{errors:Array},setup(n){return(o,s)=>(i(!0),t(e,null,r(n.errors,e=>(i(),t(`p`,{key:e,class:`mt-1 text-sm text-red-600`},a(e),1))),128))}}),{__name:`LaravelErrors`});export{o as t};

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{B as e,G as t,U as n,gt as r,q as i,tt as a,w as o}from"#entry";var s=Object.assign(i({__name:`BackButton`,setup(i){let s=o();return(i,o)=>(a(),n(`button`,{onClick:o[0]||=e=>r(s).back(),class:`ui-btn-outline`,type:`button`},[...o[1]||=[e(`i`,{class:`far fa-arrow-left`},null,-1),t(` `,-1),e(`span`,{class:`hidden md:inline`},`Back`,-1)]]))}}),{__name:`BackButton`});export{s as t};

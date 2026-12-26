@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import"./BoIGozAS.js";import{J as e,K as t,U as n,V as r,gt as i,q as a,tt as o}from"#entry";import{t as s}from"./DDr_7au5.js";import{t as c}from"./Bl-mXaAN.js";var l={class:`mx-auto w-full max-w-6xl space-y-6`},u=a({__name:`settings`,setup(a){let u=e(`conference`),d=e(`reloadConference`);return(e,a)=>(o(),n(`div`,l,[t(s,{title:`Settings & dates`}),(o(),r(c,{key:i(u).updated_at,conference:i(u),onSaved:i(d)},null,8,[`conference`,`onSaved`]))]))}});export{u as default};

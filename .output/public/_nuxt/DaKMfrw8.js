@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{B as e,U as t,_t as n,it as r,q as i,tt as a}from"#entry";var o={class:`overflow-x-auto print:overflow-visible`},s=Object.assign(i({__name:`Table`,props:{compact:{type:Boolean}},setup(i){return(s,c)=>(a(),t(`div`,o,[e(`table`,{class:n([`admin-print-table min-w-full border-collapse border border-ink-200 bg-white text-sm print:w-full print:border-black print:shadow-none`,i.compact?`print:text-xs print:leading-tight`:``])},[r(s.$slots,`default`)],2)]))}}),{__name:`AdminPrintTable`});export{s as t};
