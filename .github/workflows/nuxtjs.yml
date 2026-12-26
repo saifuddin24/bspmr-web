@@ -1,0 +1,224 @@
+name: Publish Build Branch
+
+on:
+  # Runs automatically on every push to main (including PR merges)
+  push:
+    branches:
+      - main
+
+  # Manual run is still available (to build another branch/tag/commit)
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Branch, tag, or commit to build"
+        required: true
+        default: "main"
+
+      deploy_branch:
+        description: "Branch that will receive the production build"
+        required: true
+        default: "build"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-build-branch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish
+    runs-on: ubuntu-latest
+
+    env:
+      # On push events inputs are empty: use the pushed commit and the "build" branch
+      SOURCE_REF: ${{ inputs.source_ref || github.sha }}
+      DEPLOY_BRANCH: ${{ inputs.deploy_branch || 'build' }}
+
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_REF }}
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.12.0'
+          cache: npm
+
+      - name: Cache Nuxt build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .nuxt
+            node_modules/.cache
+          key: nuxt-cache-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            nuxt-cache-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            nuxt-cache-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Build Nuxt application
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          NUXT_API_BASE_URL: ${{ secrets.NUXT_API_BASE_URL }}
+
+      - name: Verify build output
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -d ".output"
+          test -f ".output/server/index.mjs"
+          
+
+          echo "Build verification completed successfully."
+
+      - name: Create production package
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          rm -rf "${RUNNER_TEMP}/production-build"
+          mkdir -p "${RUNNER_TEMP}/production-build"
+
+          cp -R .output "${RUNNER_TEMP}/production-build/.output"
+          cp ecosystem.config.cjs "${RUNNER_TEMP}/production-build/ecosystem.config.cjs"
+
+          cat > "${RUNNER_TEMP}/production-build/build-meta.json" <<EOF
+          {
+            "source_ref": "${SOURCE_REF}",
+            "source_sha": "${GITHUB_SHA}",
+            "repository": "${GITHUB_REPOSITORY}",
+            "workflow": "${GITHUB_WORKFLOW}",
+            "workflow_run_id": "${GITHUB_RUN_ID}",
+            "workflow_run_number": "${GITHUB_RUN_NUMBER}",
+            "built_at": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          }
+          EOF
+
+          cat > "${RUNNER_TEMP}/production-build/README.md" <<EOF
+          # Production Build Branch
+
+          This branch is generated automatically by GitHub Actions.
+
+          Do not commit manually to this branch.
+
+          Source ref: ${SOURCE_REF}
+          Source commit: ${GITHUB_SHA}
+          Built at: $(date -u +'%Y-%m-%dT%H:%M:%SZ')
+
+          ## Server deployment
+
+          \`\`\`bash
+          cd /var/www/bghri-nuxt
+          git pull origin build
+          pm2 restart ecosystem.config.cjs --only bghri-nuxt --update-env
+          pm2 save
+          \`\`\`
+          EOF
+
+      - name: Publish to build branch
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          work_dir="${RUNNER_TEMP}/build-repository"
+          production_dir="${RUNNER_TEMP}/production-build"
+
+          rm -rf "$work_dir"
+          mkdir -p "$work_dir"
+
+          cd "$work_dir"
+
+          git init
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add origin \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          # -----------------------------------------------------
+          # Preserve existing build branch history
+          # -----------------------------------------------------
+          if git ls-remote --exit-code --heads origin "$DEPLOY_BRANCH" >/dev/null 2>&1; then
+
+            echo "Existing ${DEPLOY_BRANCH} branch found."
+
+            git fetch --depth=1 --no-tags origin "$DEPLOY_BRANCH"
+
+            git checkout -B "$DEPLOY_BRANCH" "origin/$DEPLOY_BRANCH"
+
+          else
+
+            echo "${DEPLOY_BRANCH} branch does not exist."
+
+            git checkout --orphan "$DEPLOY_BRANCH"
+
+          fi
+
+          # -----------------------------------------------------
+          # Remove previous production files.
+          #
+          # This directory contains only the build branch.
+          # -----------------------------------------------------
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name ".git" \
+            -exec rm -rf {} +
+
+          # -----------------------------------------------------
+          # Copy new production build
+          # -----------------------------------------------------
+          cp -R "$production_dir/.output" "./.output"
+          cp "$production_dir/ecosystem.config.cjs" "./ecosystem.config.cjs"
+          cp "$production_dir/build-meta.json" "./build-meta.json"
+          cp "$production_dir/README.md" "./README.md"
+
+          # -----------------------------------------------------
+          # Commit
+          # -----------------------------------------------------
+          git add --all
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit \
+            -m "Publish production build from ${SOURCE_REF}" \
+            -m "Source commit: ${GITHUB_SHA}" \
+            -m "Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          # -----------------------------------------------------
+          # IMPORTANT:
+          # Normal push. No --force.
+          # -----------------------------------------------------
+          git push origin "HEAD:${DEPLOY_BRANCH}"
+
+      - name: Publish summary
+        run: |
+          {
+            echo "## Build published successfully"
+            echo ""
+            echo "- Source ref: \`${SOURCE_REF}\`"
+            echo "- Source commit: \`${GITHUB_SHA}\`"
+            echo "- Deploy branch: \`${DEPLOY_BRANCH}\`"
+            echo ""
+            echo "Server deployment:"
+            echo ""
+            echo "\`\`\`bash"
+            echo "cd /var/www/bghri-nuxt"
+            echo "git pull origin build"
+            echo "pm2 restart ecosystem.config.cjs --only bghri-nuxt --update-env"
+            echo "pm2 save"
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
