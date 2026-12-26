@@ -11,7 +11,6 @@ module.exports = {
       env_production: {
         NODE_ENV: 'production',
         NUXT_PUBLIC_API_BASE: 'https://api.bspmr.org',
-        NUXT_API_SECRET: 'your-secret-key',
       },
     },
   ],

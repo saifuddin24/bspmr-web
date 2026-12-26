@@ -27,10 +27,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteUrl: 'https://bspmr.org',
-      NUXT_API_BASE_URL: process.env.NUXT_API_BASE_URL,
-      // Public conference site, used by the conference admin's "View public site" link.
+      apiBaseUrl: '',
+
       conferenceUrl: 'https://conference.bspmr.org',
-      // Event whose detail page links to the conference site.
       conferenceEventId: '32',
     },
   },
