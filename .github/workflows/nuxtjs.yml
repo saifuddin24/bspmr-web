@@ -117,9 +117,9 @@ jobs:
           ## Server deployment
 
           \`\`\`bash
-          cd /var/www/bghri-nuxt
+          cd /var/www/bspmr-web
           git pull origin build
-          pm2 restart ecosystem.config.cjs --only bghri-nuxt --update-env
+          pm2 restart ecosystem.config.cjs --only bspmr-web --update-env
           pm2 save
           \`\`\`
           EOF
@@ -216,9 +216,9 @@ jobs:
             echo "Server deployment:"
             echo ""
             echo "\`\`\`bash"
-            echo "cd /var/www/bghri-nuxt"
+            echo "cd /var/www/bspmr-web"
             echo "git pull origin build"
-            echo "pm2 restart ecosystem.config.cjs --only bghri-nuxt --update-env"
+            echo "pm2 restart ecosystem.config.cjs --only bspmr-web --update-env"
             echo "pm2 save"
             echo "\`\`\`"
           } >> "$GITHUB_STEP_SUMMARY"
