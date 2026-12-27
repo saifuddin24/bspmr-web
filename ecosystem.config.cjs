@@ -3,7 +3,7 @@ module.exports = {
     {
       name: 'nuxt-app',
       script: './.output/server/index.mjs',
-      cwd: '/www/wwwroot/bspmr/new-design1.bspmr.org',
+      cwd: '/www/wwwroot/bspmr/bspmr-web',
 
       instances: 1,
       exec_mode: 'fork',
